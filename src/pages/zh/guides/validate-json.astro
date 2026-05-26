@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="JSON 校验 - 在线检查与常见错误修复"
+  description="如何校验 JSON：粘贴即可检查 JSON 是否有效，修复常见语法错误（尾逗号、单引号、缺少引号等）。"
+  locale="zh"
+>
+<article style="max-width:750px;margin:40px auto;padding:0 20px;line-height:1.8;">
+<h1 style="font-size:28px;margin-bottom:12px;">JSON 校验</h1>
+<p style="color:#999;margin-bottom:24px;">检查 JSON 是否有效，修复常见语法错误。</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">什么是 JSON 校验？</h2>
+<p>JSON 校验就是检查一段文本是否符合 JSON 规范。有效的 JSON 必须严格遵守 <a href="https://tools.ietf.org/html/rfc7159">RFC 7159</a> 定义的语法规则。</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">常见 JSON 错误</h2>
+
+<h3>1. 末尾多余逗号</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; "name": "张三", "age": 30, &#125;  // 最后一个属性后面的逗号是错误的</pre>
+
+<h3>2. 使用了单引号</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; 'name': '张三' &#125;  // 单引号不是合法的 JSON</pre>
+
+<h3>3. 键名没有加引号</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; name: "张三" &#125;  // 键名必须用双引号包裹</pre>
+
+<h3>4. 包含注释</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; "name": "张三" // 用户全名 &#125;  // JSON 不支持注释</pre>
+
+<h3>5. 缺少逗号分隔</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; "name": "张三" "age": 30 &#125;  // 两个属性之间少了逗号</pre>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">我们的工具如何校验</h2>
+<p>本工具使用 JavaScript 内置的 <code>JSON.parse()</code> 方法进行校验。如果 JSON 无效，错误信息会精确显示解析失败的位置。只需将 JSON 粘贴到左侧输入框，错误会立刻显示在下方。</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">小贴士：带注释的 JSON</h2>
+<p>标准 JSON 不支持注释，但很多工具（VS Code、Webpack、ESLint）使用 <strong>JSONC</strong>（JSON with Comments）。如果需要注释，配置文件可以考虑使用 <strong>JSON5</strong> 或 <strong>YAML</strong>。</p>
+</article>
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  locale?: string;
+  canonical?: string;
+}
+
+const {
+  title,
+  description,
+  locale = 'en',
+  canonical,
+} = Astro.props;
+
+const lang = locale === 'zh' ? 'zh-CN' : 'en';
+const zhUrl = locale === 'zh' ? '/' : '/zh/';
+const enUrl = '/';
+const canonicalUrl = canonical || Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(canonicalUrl, Astro.site).href} />
+  <link rel="alternate" hreflang="en" href={new URL(enUrl, Astro.site).href} />
+  <link rel="alternate" hreflang="zh" href={new URL(zhUrl, Astro.site).href} />
+  <link rel="alternate" hreflang="x-default" href={new URL(enUrl, Astro.site).href} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style is:global>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #eee; min-height: 100vh; }
+    a { color: #64b5f6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+  <slot name="head" />
+</head>
+<body>
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#16213e;border-bottom:1px solid #0f3460;">
+    <a href="/" style="font-size:20px;font-weight:700;color:#e2e2e2;">JSON Format</a>
+    <nav style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+      <a href={locale === 'zh' ? '/zh/guides/' : '/guides/'}>{locale === 'zh' ? '教程' : 'Guides'}</a>
+      <a href={locale === 'zh' ? '/zh/about/' : '/about/'}>{locale === 'zh' ? '关于' : 'About'}</a>
+      <a href={locale === 'zh' ? enUrl : zhUrl} style="padding:4px 10px;border:1px solid #0f3460;border-radius:4px;font-size:14px;">
+        {locale === 'zh' ? 'English' : '中文'}
+      </a>
+    </nav>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer style="text-align:center;padding:20px;font-size:13px;color:#666;">
+    <p>{locale === 'zh' ? '所有数据处理均在浏览器本地完成，不上传服务器。' : 'All processing happens locally in your browser. No data is ever uploaded.'}</p>
+    <p style="margin-top:4px;">
+      <a href={locale === 'zh' ? '/zh/about/' : '/about/'}>{locale === 'zh' ? '关于' : 'About'}</a> ·
+      <a href={locale === 'zh' ? '/zh/privacy/' : '/privacy/'}>{locale === 'zh' ? '隐私政策' : 'Privacy'}</a>
+    </p>
+  </footer>
+</body>
+</html>

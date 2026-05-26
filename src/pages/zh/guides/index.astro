@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+const guides = [
+  { title: 'JSON 格式化教程', slug: 'format-json', desc: '手把手教你格式化和美化 JSON 数据。' },
+  { title: '什么是 JSON？', slug: 'what-is-json', desc: '零基础入门：JSON 数据格式详解。' },
+  { title: 'JSON 对比 XML', slug: 'json-vs-xml', desc: 'JSON 和 XML 全面对比，该用哪个？' },
+  { title: 'JSON 校验', slug: 'validate-json', desc: '如何检查 JSON 是否有效，修复常见错误。' },
+];
+---
+
+<BaseLayout
+  title="JSON 教程指南 - JSON Format"
+  description="免费 JSON 教程：学习格式化、校验、处理 JSON 数据。"
+  locale="zh"
+>
+  <div style="max-width:800px;margin:40px auto;padding:0 20px;">
+    <h1 style="font-size:32px;margin-bottom:24px;">JSON 教程指南</h1>
+    <div style="display:grid;gap:16px;">
+      {guides.map(g => (
+        <a href={`/zh/guides/${g.slug}/`} style="display:block;padding:20px;background:#16213e;border-radius:8px;border:1px solid #0f3460;">
+          <h2 style="font-size:20px;margin-bottom:6px;">{g.title}</h2>
+          <p style="color:#999;">{g.desc}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="JSON vs XML - Comparison Guide"
+  description="Compare JSON and XML data formats. Learn the differences, pros and cons, and when to use each format."
+>
+<article style="max-width:750px;margin:40px auto;padding:0 20px;line-height:1.8;">
+<h1 style="font-size:28px;margin-bottom:12px;">JSON vs XML</h1>
+<p style="color:#999;margin-bottom:24px;">Which data format should you use? A detailed comparison.</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">The Same Data, Two Formats</h2>
+
+<h3>JSON</h3>
+<pre style="background:#0a0a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;">&#123;
+  "person": &#123;
+    "name": "Alice",
+    "age": 30,
+    "city": "New York"
+  &#125;
+&#125;</pre>
+
+<h3>XML</h3>
+<pre style="background:#0a0a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;">&lt;person&gt;
+  &lt;name&gt;Alice&lt;/name&gt;
+  &lt;age&gt;30&lt;/age&gt;
+  &lt;city&gt;New York&lt;/city&gt;
+&lt;/person&gt;</pre>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">Key Differences</h2>
+<table style="width:100%;border-collapse:collapse;margin:12px 0;">
+<tr style="border-bottom:1px solid #0f3460;"><th style="text-align:left;padding:8px;">Feature</th><th style="text-align:left;padding:8px;">JSON</th><th style="text-align:left;padding:8px;">XML</th></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">File size</td><td style="padding:8px;color:#c3e88d;">Smaller</td><td style="padding:8px;">Larger (verbose tags)</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">Readability</td><td style="padding:8px;color:#c3e88d;">Very clean</td><td style="padding:8px;">More verbose</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">Data types</td><td style="padding:8px;color:#c3e88d;">Number, string, boolean, null, array, object</td><td style="padding:8px;">Everything is a string</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">Comments</td><td style="padding:8px;">Not supported</td><td style="padding:8px;color:#c3e88d;">Supported</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">Schema</td><td style="padding:8px;">JSON Schema (optional)</td><td style="padding:8px;color:#c3e88d;">XSD (mature, built-in)</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">Namespaces</td><td style="padding:8px;">Not supported</td><td style="padding:8px;color:#c3e88d;">Supported</td></tr>
+<tr><td style="padding:8px;">Parsing</td><td style="padding:8px;color:#c3e88d;">Single function call</td><td style="padding:8px;">Requires XML parser</td></tr>
+</table>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">When to Use JSON</h2>
+<ul style="padding-left:20px;">
+  <li>Web APIs and REST services</li>
+  <li>Configuration files (package.json, tsconfig.json)</li>
+  <li>Browser-server communication</li>
+  <li>NoSQL databases (MongoDB, Firebase)</li>
+</ul>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">When to Use XML</h2>
+<ul style="padding-left:20px;">
+  <li>Enterprise systems (SOAP web services)</li>
+  <li>Document formats (ODT, DOCX, SVG are XML-based)</li>
+  <li>When you need namespaces or mixed content</li>
+  <li>Legacy systems that require XML</li>
+</ul>
+<p>For most modern web development, <strong>JSON is the better choice</strong>. XML remains important in enterprise and document-centric applications.</p>
+</article>
+</BaseLayout>

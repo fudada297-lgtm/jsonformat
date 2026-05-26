@@ -1,0 +1,15 @@
+{
+  "name": "jsonformat",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.4.0",
+    "@astrojs/sitemap": "^3.4.0",
+    "astro": "^5.7.0"
+  }
+}

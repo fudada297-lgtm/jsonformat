@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const guides = [
+  { title: 'How to Format JSON', slug: 'format-json', desc: 'Learn how to format and beautify JSON data step by step.' },
+  { title: 'What is JSON?', slug: 'what-is-json', desc: 'A beginner-friendly introduction to JSON data format.' },
+  { title: 'JSON vs XML', slug: 'json-vs-xml', desc: 'Compare JSON and XML — which format should you use?' },
+  { title: 'Validate JSON', slug: 'validate-json', desc: 'How to check if your JSON is valid and fix common errors.' },
+];
+---
+
+<BaseLayout
+  title="JSON Guides & Tutorials - JSON Format"
+  description="Free JSON guides and tutorials. Learn how to format, validate, and work with JSON data."
+>
+  <div style="max-width:800px;margin:40px auto;padding:0 20px;">
+    <h1 style="font-size:32px;margin-bottom:24px;">JSON Guides & Tutorials</h1>
+    <div style="display:grid;gap:16px;">
+      {guides.map(g => (
+        <a href={`/guides/${g.slug}/`} style="display:block;padding:20px;background:#16213e;border-radius:8px;border:1px solid #0f3460;">
+          <h2 style="font-size:20px;margin-bottom:6px;">{g.title}</h2>
+          <p style="color:#999;">{g.desc}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

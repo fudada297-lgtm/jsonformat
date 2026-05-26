@@ -1,0 +1,281 @@
+---
+const { locale = 'en' } = Astro.props;
+const t = locale === 'zh' ? {
+  title: 'JSON 格式化 & 校验',
+  subtitle: '免费在线 JSON 美化工具，所有数据在浏览器本地处理，不上传服务器。',
+  input: 'JSON 输入',
+  inputPlaceholder: '在此粘贴 JSON...',
+  output: 'JSON 树',
+  format: '格式化',
+  compact: '压缩',
+  clear: '清空',
+  copy: '复制',
+  expand: '全部展开',
+  collapse: '全部折叠',
+  source: '查看源码',
+  error: 'JSON 解析错误',
+  empty: '请输入 JSON 数据',
+  bytes: '字节',
+  lines: '行',
+} : {
+  title: 'JSON Formatter & Validator',
+  subtitle: 'Free online JSON beautifier. All processing happens locally in your browser — no data is ever uploaded.',
+  input: 'JSON Input',
+  inputPlaceholder: 'Paste your JSON here...',
+  output: 'JSON Tree',
+  format: 'Format',
+  compact: 'Minify',
+  clear: 'Clear',
+  copy: 'Copy',
+  expand: 'Expand All',
+  collapse: 'Collapse All',
+  source: 'View Source',
+  error: 'JSON Parse Error',
+  empty: 'Enter JSON data to get started',
+  bytes: 'bytes',
+  lines: 'lines',
+};
+---
+
+<div id="app">
+  <div class="hero">
+    <h1>{t.title}</h1>
+    <p>{t.subtitle}</p>
+  </div>
+
+  <div class="toolbar">
+    <button id="btn-format" class="btn btn-primary">{t.format}</button>
+    <button id="btn-minify" class="btn">{t.compact}</button>
+    <button id="btn-clear" class="btn">{t.clear}</button>
+    <button id="btn-copy" class="btn">{t.copy}</button>
+    <span class="separator"></span>
+    <button id="btn-expand" class="btn">{t.expand}</button>
+    <button id="btn-collapse" class="btn">{t.collapse}</button>
+  </div>
+
+  <div class="panels">
+    <div class="panel panel-left">
+      <div class="panel-header">
+        <span class="panel-title">{t.input}</span>
+        <span class="panel-stats" id="input-stats"></span>
+      </div>
+      <textarea id="json-input" placeholder={t.inputPlaceholder}></textarea>
+      <div id="error-msg" class="error-msg" style="display:none"></div>
+    </div>
+    <div class="panel panel-right">
+      <div class="panel-header">
+        <span class="panel-title">{t.output}</span>
+      </div>
+      <div id="tree" class="tree-container">
+        <div id="tree-empty" class="tree-empty">{t.empty}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline src="/jsonTree.js"></script>
+<script>
+
+const input = document.getElementById('json-input');
+const treeEl = document.getElementById('tree');
+const treeEmpty = document.getElementById('tree-empty');
+const errorMsg = document.getElementById('error-msg');
+const inputStats = document.getElementById('input-stats');
+let tree = null;
+
+const EXAMPLE = '{\n  "name": "John Smith",\n  "age": 25,\n  "isActive": true,\n  "address": {\n    "city": "New York",\n    "zip": "10021"\n  },\n  "tags": ["developer", "designer"]\n}';
+
+// Load example on start
+input.value = EXAMPLE;
+updateStats();
+renderTree();
+
+function updateStats() {
+  const val = input.value;
+  const bytes = new Blob([val]).size;
+  const lines = val ? val.split('\n').length : 0;
+  inputStats.textContent = `${bytes} bytes · ${lines} lines`;
+}
+
+function renderTree() {
+  const val = input.value.trim();
+  errorMsg.style.display = 'none';
+
+  if (!val) {
+    if (tree) { treeEl.innerHTML = ''; tree = null; }
+    treeEmpty.style.display = 'flex';
+    return;
+  }
+
+  try {
+    const obj = JSON.parse(val);
+    treeEmpty.style.display = 'none';
+    if (tree) {
+      tree.loadData(obj);
+    } else {
+      treeEl.innerHTML = '';
+      tree = jsonTree.create(obj, treeEl);
+    }
+    tree.expand();
+  } catch (e) {
+    if (tree) { treeEl.innerHTML = ''; tree = null; }
+    treeEmpty.style.display = 'flex';
+    errorMsg.textContent = `${e.message}`;
+    errorMsg.style.display = 'block';
+  }
+}
+
+// Live render with debounce
+let timer;
+input.addEventListener('input', () => {
+  updateStats();
+  clearTimeout(timer);
+  timer = setTimeout(renderTree, 300);
+});
+
+// Buttons
+document.getElementById('btn-format').addEventListener('click', () => {
+  try {
+    const obj = JSON.parse(input.value);
+    input.value = JSON.stringify(obj, null, 2);
+    input.dispatchEvent(new Event('input'));
+    renderTree();
+  } catch (e) {
+    errorMsg.textContent = e.message;
+    errorMsg.style.display = 'block';
+  }
+});
+
+document.getElementById('btn-minify').addEventListener('click', () => {
+  try {
+    const obj = JSON.parse(input.value);
+    input.value = JSON.stringify(obj);
+    input.dispatchEvent(new Event('input'));
+    renderTree();
+  } catch (e) {
+    errorMsg.textContent = e.message;
+    errorMsg.style.display = 'block';
+  }
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+  input.value = '';
+  input.dispatchEvent(new Event('input'));
+  if (tree) { treeEl.innerHTML = ''; tree = null; }
+  treeEmpty.style.display = 'flex';
+  errorMsg.style.display = 'none';
+  updateStats();
+});
+
+document.getElementById('btn-copy').addEventListener('click', async () => {
+  try {
+    const obj = JSON.parse(input.value);
+    await navigator.clipboard.writeText(JSON.stringify(obj, null, 2));
+    const btn = document.getElementById('btn-copy');
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = orig; }, 1500);
+  } catch (e) {
+    errorMsg.textContent = e.message;
+    errorMsg.style.display = 'block';
+  }
+});
+
+document.getElementById('btn-expand').addEventListener('click', () => {
+  if (tree) tree.expand();
+});
+
+document.getElementById('btn-collapse').addEventListener('click', () => {
+  if (tree) tree.collapse();
+});
+</script>
+
+<style>
+#app { max-width: 1400px; margin: 0 auto; padding: 20px; }
+
+.hero { text-align: center; margin-bottom: 16px; }
+.hero h1 { font-size: 28px; margin-bottom: 6px; }
+.hero p { color: #999; font-size: 14px; }
+
+.toolbar {
+  display: flex; gap: 8px; align-items: center; margin-bottom: 12px;
+  padding: 10px 16px; background: #16213e; border-radius: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 8px 16px; border: 1px solid #0f3460; border-radius: 6px;
+  background: transparent; color: #ccc; cursor: pointer;
+  font-size: 13px; transition: all 0.15s;
+}
+.btn:hover { background: #0f3460; color: #fff; }
+.btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.separator { width: 1px; height: 20px; background: #0f3460; margin: 0 4px; }
+
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 500px; }
+@media (max-width: 768px) { .panels { grid-template-columns: 1fr; } }
+
+.panel {
+  background: #16213e; border-radius: 8px; border: 1px solid #0f3460;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.panel-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 14px; border-bottom: 1px solid #0f3460; font-size: 13px;
+}
+.panel-title { color: #aaa; font-weight: 500; }
+.panel-stats { color: #666; font-size: 12px; }
+
+#json-input {
+  flex: 1; min-height: 440px; background: #0a0a1a; color: #e2e2e2;
+  border: none; padding: 14px; font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px; line-height: 1.6; resize: vertical; outline: none;
+}
+
+.tree-container {
+  flex: 1; min-height: 440px; overflow: auto; padding: 14px;
+  background: #0f0f23;
+}
+.tree-empty {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; min-height: 200px; color: #555; font-size: 15px;
+}
+
+.error-msg {
+  background: #4a1a1a; color: #f87171; border-top: 1px solid #7f1d1d;
+  padding: 8px 14px; font-size: 13px; font-family: monospace;
+}
+
+/* Tree overrides for dark theme */
+:global(.jsontree_tree) {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace !important;
+  font-size: 13px !important;
+  color: #d4d4d4;
+}
+:global(.jsontree_label) { color: #82aaff !important; }
+:global(.jsontree_value_string) { color: #c3e88d !important; }
+:global(.jsontree_value_number) { color: #f78c6c !important; }
+:global(.jsontree_value_boolean) { color: #ff5370 !important; }
+:global(.jsontree_value_null) { color: #676e95 !important; font-weight: bold; }
+:global(.jsontree_expand-button) {
+  background-image: none !important;
+  display: inline-block !important;
+  position: static !important;
+  width: 0; height: 0;
+  border-left: 5px solid #666;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  margin-right: 4px;
+  transition: transform 0.15s;
+}
+:global(.jsontree_node_expanded > .jsontree_label-wrapper > .jsontree_label > .jsontree_expand-button) {
+  border-left-color: #aaa;
+  transform: rotate(90deg);
+  background-position: unset !important;
+}
+:global(.jsontree_label-wrapper) { float: none !important; display: inline; }
+:global(.jsontree_show-more) { color: #666; }
+:global(.jsontree_node_marked > .jsontree_label-wrapper > .jsontree_label) {
+  background: #665500 !important;
+}
+</style>

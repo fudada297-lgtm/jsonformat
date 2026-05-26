@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="什么是 JSON？零基础入门指南"
+  description="零基础入门：JSON（JavaScript Object Notation）是什么？语法规则、数据类型、为什么它是网页上最流行的数据交换格式。"
+  locale="zh"
+>
+<article style="max-width:750px;margin:40px auto;padding:0 20px;line-height:1.8;">
+<h1 style="font-size:28px;margin-bottom:12px;">什么是 JSON？</h1>
+<p style="color:#999;margin-bottom:24px;">零基础入门 —— 认识网页上最流行的数据格式。</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">定义</h2>
+<p><strong>JSON</strong> 全称 <strong>JavaScript Object Notation</strong>（JavaScript 对象表示法）。它是一种轻量级的、基于文本的数据存储和交换格式。虽然名字里有 JavaScript，但 JSON 是<em>语言无关的</em> —— 几乎所有编程语言都能解析和生成 JSON。</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">JSON 的 6 种数据类型</h2>
+<ul style="padding-left:20px;">
+  <li><strong>字符串</strong> —— <code>"hello"</code></li>
+  <li><strong>数字</strong> —— <code>42</code>、<code>3.14</code>、<code>-7</code></li>
+  <li><strong>布尔值</strong> —— <code>true</code> 或 <code>false</code></li>
+  <li><strong>空值</strong> —— <code>null</code></li>
+  <li><strong>对象</strong> —— <code>&#123;"key": "value"&#125;</code></li>
+  <li><strong>数组</strong> —— <code>[1, 2, 3]</code></li>
+</ul>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">JSON 语法规则</h2>
+<ul style="padding-left:20px;">
+  <li>数据以 <strong>键值对</strong> 形式存在：<code>"name": "张三"</code></li>
+  <li>数据之间用 <strong>逗号</strong> 分隔</li>
+  <li>对象用 <strong>花括号</strong> <code>&#123;&#125;</code></li>
+  <li>数组用 <strong>方括号</strong> <code>[]</code></li>
+  <li>键名必须用 <strong>双引号</strong> 包裹</li>
+  <li>不允许末尾多余逗号</li>
+  <li>不允许注释</li>
+</ul>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">为什么 JSON 如此流行？</h2>
+<ul style="padding-left:20px;">
+  <li><strong>可读性好</strong> —— 人和机器都能轻松阅读</li>
+  <li><strong>体积小</strong> —— 比 XML 更轻量，传输更快</li>
+  <li><strong>通用性</strong> —— 主流编程语言都内置 JSON 支持</li>
+  <li><strong>Web 标准</strong> —— REST API、配置文件、数据库都在用 JSON</li>
+</ul>
+<p>约 2010 年起，JSON 取代 XML 成为 Web API 的事实标准。今天，几乎所有现代 Web 服务都使用 JSON。</p>
+</article>
+</BaseLayout>

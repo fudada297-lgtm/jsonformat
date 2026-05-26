@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="What is JSON? A Beginner's Guide"
+  description="Learn what JSON (JavaScript Object Notation) is, its syntax, data types, and why it's the most popular data exchange format on the web."
+>
+<article style="max-width:750px;margin:40px auto;padding:0 20px;line-height:1.8;">
+<h1 style="font-size:28px;margin-bottom:12px;">What is JSON?</h1>
+<p style="color:#999;margin-bottom:24px;">A beginner-friendly introduction to the most popular data format on the web.</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">Definition</h2>
+<p><strong>JSON</strong> stands for <strong>JavaScript Object Notation</strong>. It is a lightweight, text-based format for storing and exchanging data. Despite its name, JSON is <em>language-independent</em> — virtually every programming language can parse and generate it.</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">JSON Data Types</h2>
+<p>JSON supports 6 data types:</p>
+<ul style="padding-left:20px;">
+  <li><strong>String</strong> — <code>"hello"</code></li>
+  <li><strong>Number</strong> — <code>42</code>, <code>3.14</code>, <code>-7</code></li>
+  <li><strong>Boolean</strong> — <code>true</code> or <code>false</code></li>
+  <li><strong>Null</strong> — <code>null</code></li>
+  <li><strong>Object</strong> — <code>&#123;"key": "value"&#125;</code></li>
+  <li><strong>Array</strong> — <code>[1, 2, 3]</code></li>
+</ul>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">JSON Syntax Rules</h2>
+<ul style="padding-left:20px;">
+  <li>Data is in <strong>key/value pairs</strong>: <code>"name": "John"</code></li>
+  <li>Data is separated by <strong>commas</strong></li>
+  <li>Objects use <strong>curly braces</strong> <code>&#123;&#125;</code></li>
+  <li>Arrays use <strong>square brackets</strong> <code>[]</code></li>
+  <li>Keys must be <strong>double-quoted strings</strong></li>
+  <li>No trailing commas allowed</li>
+  <li>No comments allowed</li>
+</ul>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">Why JSON is Popular</h2>
+<ul style="padding-left:20px;">
+  <li><strong>Human-readable</strong> — easy to read and write by hand</li>
+  <li><strong>Lightweight</strong> — smaller than XML, faster to transmit</li>
+  <li><strong>Universal</strong> — every major language has built-in JSON support</li>
+  <li><strong>Web standard</strong> — REST APIs, configuration files, and databases all use JSON</li>
+</ul>
+<p>JSON became the de facto standard for web APIs around 2010, replacing XML. Today, virtually all modern web services use JSON.</p>
+</article>
+</BaseLayout>

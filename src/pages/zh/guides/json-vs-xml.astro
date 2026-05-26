@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="JSON 对比 XML - 全面对比指南"
+  description="JSON 和 XML 全面对比：语法差异、优缺点、适用场景。帮你选择最适合的数据格式。"
+  locale="zh"
+>
+<article style="max-width:750px;margin:40px auto;padding:0 20px;line-height:1.8;">
+<h1 style="font-size:28px;margin-bottom:12px;">JSON 对比 XML</h1>
+<p style="color:#999;margin-bottom:24px;">两种数据格式到底该用哪个？一文讲清楚。</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">同样的数据，两种写法</h2>
+
+<h3>JSON</h3>
+<pre style="background:#0a0a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;">&#123;
+  "person": &#123;
+    "name": "张三",
+    "age": 30,
+    "city": "北京"
+  &#125;
+&#125;</pre>
+
+<h3>XML</h3>
+<pre style="background:#0a0a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;">&lt;person&gt;
+  &lt;name&gt;张三&lt;/name&gt;
+  &lt;age&gt;30&lt;/age&gt;
+  &lt;city&gt;北京&lt;/city&gt;
+&lt;/person&gt;</pre>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">核心差异</h2>
+<table style="width:100%;border-collapse:collapse;margin:12px 0;">
+<tr style="border-bottom:1px solid #0f3460;"><th style="text-align:left;padding:8px;">对比项</th><th style="text-align:left;padding:8px;">JSON</th><th style="text-align:left;padding:8px;">XML</th></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">文件大小</td><td style="padding:8px;color:#c3e88d;">更小</td><td style="padding:8px;">标签冗余，更大</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">可读性</td><td style="padding:8px;color:#c3e88d;">简洁清晰</td><td style="padding:8px;">较冗长</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">数据类型</td><td style="padding:8px;color:#c3e88d;">数字、字符串、布尔、null、数组、对象</td><td style="padding:8px;">一切皆为字符串</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">注释</td><td style="padding:8px;">不支持</td><td style="padding:8px;color:#c3e88d;">支持</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">命名空间</td><td style="padding:8px;">不支持</td><td style="padding:8px;color:#c3e88d;">支持</td></tr>
+<tr><td style="padding:8px;">解析方式</td><td style="padding:8px;color:#c3e88d;">一行代码搞定</td><td style="padding:8px;">需要 XML 解析器</td></tr>
+</table>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">用 JSON 的场景</h2>
+<ul style="padding-left:20px;">
+  <li>Web API 和 REST 服务</li>
+  <li>配置文件（package.json、tsconfig.json）</li>
+  <li>前后端数据交互</li>
+  <li>NoSQL 数据库（MongoDB、Firebase）</li>
+</ul>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">用 XML 的场景</h2>
+<ul style="padding-left:20px;">
+  <li>企业级系统（SOAP Web 服务）</li>
+  <li>文档格式（ODT、DOCX、SVG 基于 XML）</li>
+  <li>需要命名空间或混合内容的场景</li>
+  <li>遗留系统</li>
+</ul>
+<p>对绝大多数现代 Web 开发来说，<strong>JSON 是更优选择</strong>。</p>
+</article>
+</BaseLayout>

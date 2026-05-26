@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="How to Format JSON - Free Online Guide"
+  description="Step-by-step guide on how to format, beautify, and pretty-print JSON data. Learn to use online JSON formatter tools effectively."
+>
+<article style="max-width:750px;margin:40px auto;padding:0 20px;line-height:1.8;">
+<h1 style="font-size:28px;margin-bottom:12px;">How to Format JSON</h1>
+<p style="color:#999;margin-bottom:24px;">A step-by-step guide to formatting and beautifying JSON data.</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">What is JSON Formatting?</h2>
+<p>JSON formatting (also called "pretty-printing" or "beautifying") means taking compressed, unreadable JSON and adding line breaks and indentation so humans can read it. For example:</p>
+
+<h3>Unformatted JSON</h3>
+<pre style="background:#0a0a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;">&#123;"users":[&#123;"id":1,"name":"Alice","email":"alice@example.com","roles":["admin","editor"]&#125;,&#123;"id":2,"name":"Bob","email":"bob@example.com","roles":["viewer"]&#125;],"total":2,"page":1&#125;</pre>
+
+<h3>Formatted JSON</h3>
+<pre style="background:#0a0a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;">&#123;
+  "users": [
+    &#123;
+      "id": 1,
+      "name": "Alice",
+      "email": "alice@example.com",
+      "roles": ["admin", "editor"]
+    &#125;,
+    &#123;
+      "id": 2,
+      "name": "Bob",
+      "email": "bob@example.com",
+      "roles": ["viewer"]
+    &#125;
+  ],
+  "total": 2,
+  "page": 1
+&#125;</pre>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">How to Use Our JSON Formatter</h2>
+<ol style="padding-left:20px;">
+  <li><strong>Paste</strong> your JSON into the left panel.</li>
+  <li>Click <strong>Format</strong> to beautify with 2-space indentation.</li>
+  <li>Click <strong>Minify</strong> to compress to a single line.</li>
+  <li>The right panel shows a <strong>tree view</strong> — click keys to expand/collapse nodes.</li>
+  <li>Click <strong>Copy</strong> to copy the formatted result.</li>
+</ol>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">Common Formatting Options</h2>
+<table style="width:100%;border-collapse:collapse;margin:12px 0;">
+<tr style="border-bottom:1px solid #0f3460;"><th style="text-align:left;padding:8px;">Option</th><th style="text-align:left;padding:8px;">Example</th></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">2-space indent</td><td style="padding:8px;font-family:monospace;">  "key": "value"</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">4-space indent</td><td style="padding:8px;font-family:monospace;">    "key": "value"</td></tr>
+<tr style="border-bottom:1px solid #0f3460;"><td style="padding:8px;">Tab indent</td><td style="padding:8px;font-family:monospace;">	"key": "value"</td></tr>
+<tr><td style="padding:8px;">Minified</td><td style="padding:8px;font-family:monospace;">&#123;"key":"value"&#125;</td></tr>
+</table>
+<p>Our tool uses 2-space indentation — the most common standard in the JavaScript/Node.js ecosystem.</p>
+</article>
+</BaseLayout>

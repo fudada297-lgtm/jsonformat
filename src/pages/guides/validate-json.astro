@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="How to Validate JSON - Free Guide"
+  description="Learn how to validate JSON, fix common syntax errors, and use online JSON validators to check your data."
+>
+<article style="max-width:750px;margin:40px auto;padding:0 20px;line-height:1.8;">
+<h1 style="font-size:28px;margin-bottom:12px;">How to Validate JSON</h1>
+<p style="color:#999;margin-bottom:24px;">Check if your JSON is valid and fix common errors.</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">What is JSON Validation?</h2>
+<p>JSON validation checks whether a string conforms to the JSON specification. A valid JSON document must follow strict syntax rules defined in <a href="https://tools.ietf.org/html/rfc7159">RFC 7159</a>.</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">Common JSON Errors</h2>
+
+<h3>1. Trailing Commas</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; "name": "Alice", "age": 30, &#125;  // Extra comma after last property</pre>
+
+<h3>2. Single Quotes Instead of Double Quotes</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; 'name': 'Alice' &#125;  // Single quotes are not valid JSON</pre>
+
+<h3>3. Unquoted Keys</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; name: "Alice" &#125;  // Keys must be double-quoted</pre>
+
+<h3>4. Comments</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; "name": "Alice" // user's full name &#125;  // Comments are not valid JSON</pre>
+
+<h3>5. Missing Comma Between Properties</h3>
+<pre style="background:#4a1a1a;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;color:#f87171;">&#123; "name": "Alice" "age": 30 &#125;  // Missing comma</pre>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">How Our Tool Validates</h2>
+<p>Our JSON formatter uses JavaScript's built-in <code>JSON.parse()</code> method. If your JSON is invalid, the error message will show the exact line and position where the parse failed. Simply paste your JSON into the left panel — errors appear instantly below the input.</p>
+
+<h2 style="font-size:20px;margin:24px 0 10px;">Pro Tip: JSON with Comments</h2>
+<p>While standard JSON doesn't support comments, many tools (VS Code, Webpack, ESLint) use <strong>JSONC</strong> (JSON with Comments). If you need comments, consider using <strong>JSON5</strong> or <strong>YAML</strong> instead for configuration files.</p>
+</article>
+</BaseLayout>
