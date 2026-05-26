@@ -83,12 +83,8 @@ const errorMsg = document.getElementById('error-msg');
 const inputStats = document.getElementById('input-stats');
 let tree = null;
 
-const EXAMPLE = '{\n  "name": "John Smith",\n  "age": 25,\n  "isActive": true,\n  "address": {\n    "city": "New York",\n    "zip": "10021"\n  },\n  "tags": ["developer", "designer"]\n}';
-
-// Load example on start
-input.value = EXAMPLE;
+// Empty on start
 updateStats();
-renderTree();
 
 function updateStats() {
   const val = input.value;
