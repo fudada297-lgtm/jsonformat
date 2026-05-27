@@ -10,6 +10,7 @@ const t = locale === 'zh' ? {
   compact: '压缩',
   clear: '清空',
   copy: '复制',
+  upload: '上传 .json',
   expand: '全部展开',
   collapse: '全部折叠',
   source: '查看源码',
@@ -27,6 +28,7 @@ const t = locale === 'zh' ? {
   compact: 'Minify',
   clear: 'Clear',
   copy: 'Copy',
+  upload: 'Upload .json',
   expand: 'Expand All',
   collapse: 'Collapse All',
   source: 'View Source',
@@ -48,6 +50,8 @@ const t = locale === 'zh' ? {
     <button id="btn-minify" class="btn">{t.compact}</button>
     <button id="btn-clear" class="btn">{t.clear}</button>
     <button id="btn-copy" class="btn">{t.copy}</button>
+    <button id="btn-upload" class="btn">{t.upload}</button>
+    <input type="file" id="file-input" accept=".json,application/json" style="display:none">
     <span class="separator"></span>
     <button id="btn-expand" class="btn">{t.expand}</button>
     <button id="btn-collapse" class="btn">{t.collapse}</button>
@@ -175,6 +179,29 @@ document.getElementById('btn-copy').addEventListener('click', async () => {
     errorMsg.textContent = e.message;
     errorMsg.style.display = 'block';
   }
+});
+
+// File upload
+document.getElementById('btn-upload').addEventListener('click', () => {
+  document.getElementById('file-input').click();
+});
+
+document.getElementById('file-input').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    input.value = ev.target.result;
+    input.dispatchEvent(new Event('input'));
+    renderTree();
+  };
+  reader.onerror = () => {
+    errorMsg.textContent = 'Failed to read file';
+    errorMsg.style.display = 'block';
+  };
+  reader.readAsText(file);
+  // Reset so re-selecting same file triggers change
+  e.target.value = '';
 });
 
 document.getElementById('btn-expand').addEventListener('click', () => {
